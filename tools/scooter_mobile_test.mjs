@@ -10,7 +10,7 @@ const check = () => {
 };
 for (const [dev, tag] of [['iPhone 11 Pro', 'port'], ['iPhone 11 Pro landscape', 'land']]) {
   const ctx = await b.newContext({ ...devices[dev] });
-  await ctx.addInitScript(() => { localStorage.setItem('bagverse.char', 'elf'); });
+  await ctx.addInitScript(() => { localStorage.setItem('bagverse.char', 'chief'); });
   const p = await ctx.newPage();
   p.on('pageerror', (e) => console.log('[pageerror]', e.message));
   await p.goto('http://localhost:4173/?autostart&fixeddt=0.05&q=low');

@@ -218,10 +218,11 @@ setEmoteLoader((url) => loadModel(url, null, lazyLoader));
 const worldGltf = await loadModel(A('bag_square'), 'world');
 // characters load on demand: the player's skin + a few crowd models up front (fewer on phones), every other
 // skin the first time it is picked on the selection screen. LOW also caps character textures at 1024 px.
-const CHAR_IDS = ['goldenking', 'habibi', 'shiba', 'solanagirl', 'witch', 'vampire', 'scream', 'frankie', 'kaizokuguy', 'kaizokugirl', 'rizzmas', 'santagirl', 'elf', 'pepe', 'santa', 'undead'];   // Maria retired (Habibi Guy took her slot); Solana Girl replaced Solana Queen
+const CHAR_IDS = ['goldenking', 'habibi', 'shiba', 'solanagirl', 'witch', 'vampire', 'scream', 'frankie', 'kaizokuguy', 'kaizokugirl', 'rizzmas', 'santagirl', 'chief', 'pepe', 'santa', 'undead'];   // Maria retired (Habibi Guy took her slot); Solana Girl replaced Solana Queen
 const CHARS = {}, charLoads = {};
 let charId = params.get('char') || store.get('bagverse.char') || 'goldenking';
 if (charId === 'queen') charId = 'solanagirl';   // Solana Queen retired: her owners get Solana Girl
+if (charId === 'elf') charId = 'chief';          // Christmas Elf retired: Chief took her slot
 for (const h of HIDDEN_SKINS) { const k = CHAR_IDS.indexOf(h); if (k >= 0) CHAR_IDS.splice(k, 1); }   // off the roster for now (wearers fall back to Golden King)
 if (!CHAR_IDS.includes(charId)) charId = 'goldenking';
 const CROWD_N = SAFE ? 1 : { low: 3, medium: 5, high: 16 }[quality];

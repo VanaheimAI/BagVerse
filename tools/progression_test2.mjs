@@ -24,7 +24,7 @@ await q(() => { const Q = window.__bagverse.quests; Q.emit('look'); Q.emit('jump
 await frames(2); console.log('vault beacon', await q(() => { const c = window.__bagverse.collect; return c.beacon.visible + ' ' + c.beacon.position.toArray().map((v) => v.toFixed(1)); }), await st());
 await q(() => { const Q = window.__bagverse.quests; Q.emit('zone', 1, { id: 'rwa_vault' }); Q.emit('rwa_view', 1, { id: 'vault' }); }); await frames(2);
 console.log('bag beacon', await q(() => { const c = window.__bagverse.collect; return c.beacon.visible + ' ' + c.beacon.position.toArray().map((v) => v.toFixed(1)); }));
-await q(() => { const Q = window.__bagverse.quests; Q.emit('bag'); Q.emit('billboard'); Q.emit('skin', 1, { id: 'elf' }); Q.emit('flashmob'); });
+await q(() => { const Q = window.__bagverse.quests; Q.emit('bag'); Q.emit('billboard'); Q.emit('skin', 1, { id: 'chief' }); Q.emit('flashmob'); });
 await frames(3); console.log('tutorial done', await st(), await q(() => window.__bagverse.quests.tutorialDone));
 await q(() => { const Q = window.__bagverse.quests; Q.emit('zone', 1, { id: 'doge_park' }); Q.emit('zone', 1, { id: 'swamp' }); Q.emit('zone', 1, { id: 'gm_gate' }); Q.emit('chat', 1, { text: 'gm' }); });
 console.log('after tutorial', await st(), JSON.stringify(await q(() => window.__bagverse.quests.dailies.map((d) => [d.id, d.prog, d.done]))));
