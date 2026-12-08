@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import './fullscreen.js';   // phones: fullscreen on first tap (iPhone: home-screen install hint)
 // fonts ship with the game (no Google Fonts round-trip; also works offline / behind strict hosts)
 import '@fontsource/rajdhani/latin-500.css';
 import '@fontsource/rajdhani/latin-600.css';
