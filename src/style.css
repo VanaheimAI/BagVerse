@@ -1141,3 +1141,44 @@ body.touch #actions button { border-width: 2.5px !important; }
 @media (max-aspect-ratio: 3/2) { #login .lg-panel { border: 4px solid var(--ink); background: linear-gradient(180deg, rgba(58,31,120,.92), rgba(38,18,82,.92)); box-shadow: inset 0 2px 0 rgba(255,255,255,.14), 0 6px 0 var(--ink); } }
 #mbody .tg-fonts button[data-f] { border: 3px solid var(--ink) !important; border-radius: 12px; background: var(--plate) !important; color: #fff !important; box-shadow: 0 3px 0 var(--ink); }
 #mbody .tg-cols button { border: 3px solid var(--ink); box-shadow: 0 2px 0 var(--ink); }
+
+/* ===================== touch HUD, decluttered =====================
+   Only what you play with stays on screen: level badge + XP bar, a one-line quest tracker, minimap, $VERSE, the stick,
+   JUMP / E / scooter / emotes. Skins, collection, map, chat and settings live behind one ☰ button and unfold when
+   tapped; the tier pill moves into Missions (tap the level badge); the chat feed fades out a few seconds after the
+   last message. */
+body.touch #tier { display: none; }
+body.touch #lvl { pointer-events: auto; cursor: pointer; }
+/* tracker: ribbon + title only */
+body.touch #tracker span, body.touch #tracker .mq-bar { display: none !important; }
+body.touch #tracker { padding-bottom: 6px; }
+body.touch #tracker small { font-size: 11.5px; padding: 3px 10px; margin-bottom: 4px; }
+body.touch #tracker b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the drawer: ☰ first, the rest only while open */
+body.touch #actions [data-act=menu] { --i: 0; }
+body.touch #actions [data-act=skins] { --i: 1; } body.touch #actions [data-act=inventory] { --i: 2; }
+body.touch #actions [data-act=map] { --i: 3; } body.touch #actions [data-act=chat] { --i: 4; }
+body.touch #hud:not(.menu-open) #actions :is([data-act=skins], [data-act=inventory], [data-act=map], [data-act=chat]) { display: none; }
+body.touch #hud.menu-open #actions :is([data-act=skins], [data-act=inventory], [data-act=map], [data-act=chat]) { animation: drawer-in .18s cubic-bezier(.2,1.3,.5,1) both; }
+body.touch #hud.menu-open #actions [data-act=inventory] { animation-delay: .03s; } body.touch #hud.menu-open #actions [data-act=map] { animation-delay: .06s; }
+body.touch #hud.menu-open #actions [data-act=chat] { animation-delay: .09s; }
+@keyframes drawer-in { from { opacity: 0; transform: translateY(-10px) scale(.8); } }
+body.touch #actions [data-act=menu] i { font-family: var(--chunk); font-style: normal; font-size: 22px; color: #fff; text-shadow: var(--outline-s); }
+body.touch #hud.menu-open #actions [data-act=menu] { background: linear-gradient(180deg, #fff27a, #ffc83d) !important; }
+body.touch #hud.menu-open #actions [data-act=menu] i { color: var(--ink); text-shadow: none; }
+/* settings: a column beside the drawer, from the ☰ down */
+body.touch :is(#lookbtn, #gfxbtn, #soundbtn, #walletbtn, #xbtn) { --col: calc(var(--t) + var(--mm) + var(--gap) + 26px + 14px);
+  right: calc(var(--r) + var(--btn) + var(--gap)) !important; min-width: 150px; height: 40px; padding: 0 14px !important; }
+body.touch #lookbtn { top: calc(var(--col) + 0 * 46px) !important; } body.touch #gfxbtn { top: calc(var(--col) + 1 * 46px) !important; }
+body.touch #soundbtn { top: calc(var(--col) + 2 * 46px) !important; } body.touch #walletbtn { top: calc(var(--col) + 3 * 46px) !important; }
+body.touch #xbtn { top: calc(var(--col) + 4 * 46px) !important; }
+body.touch #hud.menu-open :is(#lookbtn, #gfxbtn, #soundbtn, #walletbtn) { animation: drawer-in .18s ease both; }
+/* chat feed: fades away, comes back with each new line */
+body.touch #hud:not(.chat-open) #chat:not(.fresh) { opacity: 0; }
+body.touch #chat { transition: opacity .6s; }
+@media (orientation: landscape) and (max-height: 540px) {
+  body.touch #actions [data-act=menu] { --i: 0; } body.touch #actions [data-act=skins] { --i: 1; } body.touch #actions [data-act=inventory] { --i: 2; }
+  body.touch #actions [data-act=map] { --i: 3; } body.touch #actions [data-act=chat] { --i: 4; }
+  body.touch :is(#lookbtn, #gfxbtn, #soundbtn, #walletbtn, #xbtn) { --col: calc(var(--t) + var(--btn) + var(--gap) + 6px); right: calc(var(--r) + var(--mm) + 14px) !important; }
+  body.touch #hud.menu-open #balance { visibility: hidden; }
+}

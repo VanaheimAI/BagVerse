@@ -191,6 +191,9 @@ export class HUD {
     d.append(n, document.createTextNode(msg));
     log.append(d);
     while (log.children.length > 9) log.firstChild.remove();
+    // touch HUD: the feed shows for a few seconds after each message, then gets out of the way
+    const box = $('chat'); box.classList.add('fresh');
+    clearTimeout(this._chatFade); this._chatFade = setTimeout(() => box.classList.remove('fresh'), 7000);
   }
 
   modal(title, html) {

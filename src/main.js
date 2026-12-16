@@ -792,11 +792,14 @@ hud.onAction = (a) => {
   else if (a === 'chat') { $('hud').classList.add('chat-open'); $('chatin').focus(); }
   else if (a === 'menu') $('hud').classList.toggle('menu-open');
   if (a !== 'menu') $('hud').classList.remove('menu-open');
+  document.querySelector('#actions [data-act=menu]')?.setAttribute('aria-expanded', String($('hud').classList.contains('menu-open')));
   if (a !== 'emotes') $('emotewheel').hidden = true;
 };
 // touch HUD: tapping the world closes the settings menu and the emote wheel
 $('game').addEventListener('touchstart', () => { $('hud').classList.remove('menu-open'); $('emotewheel').hidden = true; }, { passive: true });
 $('lookbtn')?.addEventListener('click', () => $('hud').classList.remove('menu-open'));
+// touch HUD: the level badge stands in for the hidden tier pill; tapping it opens Missions (levels, tiers, rewards)
+$('lvl')?.addEventListener('click', () => { if (document.body.classList.contains('touch')) missionsUI.open(); });
 
 // riding: the car (E at it) or a summoned scooter (R / 🛴). One vehicle at a time in `veh`.
 //  car: the player is hidden inside; scooter: the player stands on the deck and plays the Ride clip.
