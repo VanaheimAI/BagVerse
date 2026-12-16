@@ -1,0 +1,38 @@
+<!doctype html><html><body style="margin:0"><script type="module">
+// dev helper: compare public/assets/<m>.glb with public/assets/_gt/<m>.glb posed in the same animation frames
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search), m = q.get('m');
+const W = 1200, H = 600, r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.setScissorTest(true); document.body.appendChild(r.domElement);
+const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const [a, b] = await Promise.all([L.loadAsync(`/assets/${m}.glb`), L.loadAsync(`/assets/_gt/${m}.glb`)]);
+const env = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment()).texture;
+const poses = [['Idle', 0.5], ['Dance', 1.3], ['Run', 0.35], ['Wave', 0.8]];
+let maxBone = 0, maxVert = 0; const per = [];
+function pose(g, name, t) {
+  const mx = new THREE.AnimationMixer(g.scene), clip = g.animations.find((c) => c.name === name) || g.animations[0];
+  if (clip) { mx.clipAction(clip).play(); mx.setTime(t); }
+  g.scene.updateMatrixWorld(true);
+}
+function verts(g) {   // skinned vertex positions (CPU) for all skinned meshes
+  const out = []; const v = new THREE.Vector3();
+  g.scene.traverse((o) => { if (o.isSkinnedMesh) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += 7) { v.fromBufferAttribute(p, i); o.applyBoneTransform(i, v); v.applyMatrix4(o.matrixWorld); out.push(v.clone()); } } });
+  return out;
+}
+const shots = [];
+for (const [name, t] of poses) {
+  pose(a, name, t); pose(b, name, t);
+  const va = verts(a), vb = verts(b);
+  for (let i = 0; i < Math.min(va.length, vb.length); i++) maxVert = Math.max(maxVert, va[i].distanceTo(vb[i]));
+  const bm = {}; a.scene.traverse((o) => { if (o.isBone) bm[o.name] = o.getWorldPosition(new THREE.Vector3()); });
+  let pm = 0; b.scene.traverse((o) => { if (o.isBone && bm[o.name]) pm = Math.max(pm, bm[o.name].distanceTo(o.getWorldPosition(new THREE.Vector3()))); });
+  maxBone = Math.max(maxBone, pm); per.push(name + ':' + pm.toFixed(4));
+  const box = new THREE.Box3().setFromObject(a.scene, true), c = box.getCenter(new THREE.Vector3()), R = box.getSize(new THREE.Vector3()).length();
+  const cam = new THREE.PerspectiveCamera(30, (W / 2) / H, 0.01, 100); cam.position.set(c.x + R * 0.55, c.y + R * 0.15, c.z + R * 1.5); cam.lookAt(c);
+  [a, b].forEach((g, k) => { const s = new THREE.Scene(); s.background = new THREE.Color(k ? '#a9b' : '#9ab'); s.environment = env; s.add(new THREE.DirectionalLight('#fff', 2).translateX(2).translateY(3).translateZ(2)); s.add(g.scene); r.setViewport(k * W / 2, 0, W / 2, H); r.setScissor(k * W / 2, 0, W / 2, H); r.render(s, cam); s.remove(g.scene); });
+  shots.push(r.domElement.toDataURL('image/jpeg', 0.8));
+}
+window.__done = JSON.stringify({ per, maxBone: +maxBone.toFixed(4), maxVert: +maxVert.toFixed(4), height: +new THREE.Box3().setFromObject(a.scene, true).getSize(new THREE.Vector3()).y.toFixed(3), shots });
+</script></body></html>
