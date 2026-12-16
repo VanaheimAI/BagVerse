@@ -5,6 +5,7 @@ import '@fontsource/rajdhani/latin-500.css';
 import '@fontsource/rajdhani/latin-600.css';
 import '@fontsource/rajdhani/latin-700.css';
 import '@fontsource/permanent-marker/latin-400.css';
+import '@fontsource/lilita-one/latin-400.css';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { createGfx, PRESETS, ORDER, BACKEND } from './gfx.js';   // WebGL (gfx.js) or WebGPU (gfx.webgpu.js, the /webgpu build)

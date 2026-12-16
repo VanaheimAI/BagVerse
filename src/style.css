@@ -879,3 +879,125 @@ body.touch.pad #joy, body.touch.pad #jumpbtn, body.touch.pad #usebtn, body.touch
 #fshint .share::before { content: ""; position: absolute; left: 50%; top: -6px; width: 2px; height: 11px; background: #4da3ff; transform: translateX(-50%); }
 #fshint button { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; background: none; color: #fff; font-size: 16px; }
 @keyframes fshint-in { from { opacity: 0; transform: translate(-50%, -12px); } }
+
+/* ===================== Chunky HUD skin (Brawl Stars-style refs via GameFeelings) =====================
+   Bold display face with a dark outline, thick dark borders, glossy gradients and a "3D" drop under every panel.
+   Visual only: positions and touch sizes above are untouched. */
+:root {
+  --ink: #12062a;                               /* outline / border colour */
+  --chunk: 'Lilita One', 'Rajdhani', sans-serif;
+  --plate: linear-gradient(180deg, #3a1f78 0%, #261252 100%);
+  --plate-hi: inset 0 2px 0 rgba(255,255,255,.16);
+  --drop: 0 4px 0 var(--ink), 0 8px 18px rgba(0,0,0,.35);
+  --outline: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink), 1.5px 1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink), 1.5px -1.5px 0 var(--ink), -1.5px -1.5px 0 var(--ink), 0 4px 0 var(--ink);
+  --outline-s: 0 1.5px 0 var(--ink), 1.5px 0 0 var(--ink), -1.5px 0 0 var(--ink), 0 -1px 0 var(--ink), 0 3px 0 var(--ink);
+}
+
+/* level badge + bars */
+#lvl { font-family: var(--chunk); font-weight: 400; color: #fff; text-shadow: var(--outline-s); border: 0;
+  background: linear-gradient(180deg, #b6ff7a, #4fd61c); filter: drop-shadow(0 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)); }
+body:not(.touch) #lvl { width: 54px; height: 54px; font-size: 24px; }
+.xpbar, .ptbar { background: #140a2c; border: 2px solid var(--ink); box-shadow: 0 2px 0 var(--ink); }
+body:not(.touch) .xpbar { width: 210px; height: 16px; border-radius: 8px; }
+body:not(.touch) .ptbar { width: 210px; height: 9px; }
+#xpfill { background: linear-gradient(180deg, #c8ff8f 0%, #7cff3d 45%, #3fbf12 100%) !important; box-shadow: inset 0 -2px 0 rgba(0,0,0,.18); }
+
+/* tier pill */
+#tier { background: var(--plate); border: 3px solid var(--ink); box-shadow: var(--plate-hi), var(--drop); border-radius: 12px; }
+#tier b { font-family: var(--chunk); font-weight: 400; font-size: 21px; letter-spacing: 1px; text-shadow: var(--outline-s); }
+#tier small { font-weight: 700; opacity: .85; }
+#tier .gem { filter: drop-shadow(0 2px 0 var(--ink)); }
+#playstate { font-family: var(--chunk); font-size: 13px; letter-spacing: 1.5px; text-shadow: var(--outline-s); opacity: 1; }
+
+/* quest tracker: card with a lime ribbon */
+#tracker { background: var(--plate); border: 3px solid var(--ink) !important; box-shadow: var(--plate-hi), var(--drop) !important; border-radius: 12px; padding-top: 0; overflow: hidden; }
+#tracker small { margin: 0 -12px 6px; padding: 4px 12px; background: linear-gradient(180deg, #a6ff5c, #5fdc22); color: var(--ink); font-family: var(--chunk); font-weight: 400; font-size: 13px; letter-spacing: 1px; border-bottom: 3px solid var(--ink); }
+#tracker b { font-family: var(--chunk); font-weight: 400; font-size: 19px; letter-spacing: .5px; text-shadow: var(--outline-s); }
+#tracker span { font-weight: 600; opacity: .9; }
+#tracker:hover, #tracker:focus-visible { transform: translateY(-1px); }
+.mq-bar { height: 10px; border-radius: 6px; background: #140a2c; border: 2px solid var(--ink); }
+.mq-bar i { background: linear-gradient(180deg, #c8ff8f 0%, #7cff3d 45%, #3fbf12 100%); border-radius: 3px; }
+#xpfeed div { font-family: var(--chunk); font-weight: 400; font-size: 16px; text-shadow: var(--outline-s); }
+
+/* right column: currency bar, zone chip, small buttons */
+#balance { display: flex; align-items: center; gap: 2px; padding: 4px 14px 4px 6px; border-radius: 999px; background: linear-gradient(180deg, #1d0f3d, #12082a); border: 3px solid var(--ink); box-shadow: var(--plate-hi), 0 3px 0 var(--ink); }
+#balance .coin { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; margin-right: 8px; color: var(--ink); font-size: 15px;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc83d 55%, #d98a00); border: 2px solid var(--ink); }
+#balance { font-family: var(--chunk); font-weight: 400; font-size: 15px; text-shadow: var(--outline-s); }
+#balance b { font-family: var(--chunk); font-weight: 400; font-size: 21px; text-shadow: var(--outline-s); }
+#zonechip { font-family: var(--chunk); font-weight: 400; font-size: 15px; letter-spacing: 1px; text-shadow: var(--outline-s); background: var(--plate); border: 3px solid var(--ink); box-shadow: var(--plate-hi), 0 3px 0 var(--ink); border-radius: 10px; }
+#minimap { border: 4px solid var(--ink); box-shadow: 0 0 0 3px var(--lime), 0 5px 0 3px var(--ink), 0 0 22px rgba(124,255,61,.35); }
+#lookbtn, #gfxbtn, #soundbtn, #walletbtn, #xbtn { font-family: var(--chunk) !important; font-weight: 400 !important; letter-spacing: 1px; text-shadow: var(--outline-s);
+  background: var(--plate) !important; border: 3px solid var(--ink) !important; box-shadow: var(--plate-hi), 0 3px 0 var(--ink); border-radius: 10px; transition: transform .08s, box-shadow .08s; }
+#walletbtn { background: linear-gradient(180deg, #ff5be4, #c016a6) !important; }
+#lookbtn:hover, #gfxbtn:hover, #soundbtn:hover, #walletbtn:hover, #xbtn:hover { filter: brightness(1.15); }
+#lookbtn:active, #gfxbtn:active, #soundbtn:active, #walletbtn:active, #xbtn:active { transform: translateY(2px); box-shadow: var(--plate-hi), 0 1px 0 var(--ink); }
+
+/* action bar: chunky tiles */
+#actions button { border: 3px solid var(--ink) !important; background: var(--plate); box-shadow: var(--plate-hi), var(--drop); transition: transform .08s, box-shadow .08s, filter .12s; }
+#actions button i { filter: drop-shadow(0 2px 0 var(--ink)); }
+#actions button span { font-family: var(--chunk); font-weight: 400; font-size: 14px; letter-spacing: .5px; text-shadow: var(--outline-s); }
+#actions button:hover { filter: brightness(1.15); transform: translateY(-2px); }
+#actions button:active { transform: translateY(3px); box-shadow: var(--plate-hi), 0 1px 0 var(--ink); }
+body:not(.touch) #actions { gap: 12px; }
+body:not(.touch) #actions button { width: 80px; height: 80px; border-radius: 16px; }
+body:not(.touch) #actions button i { font-size: 30px; }
+#actions kbd { font-family: var(--chunk); font-weight: 400; color: var(--ink); background: linear-gradient(180deg, #fff27a, #ffc83d); border: 2px solid var(--ink); border-radius: 6px; padding: 0 5px; transform: rotate(6deg); box-shadow: 0 2px 0 var(--ink); }
+#actions [data-act=emotes] { background: linear-gradient(180deg, #ff5be4 0%, #b8129c 100%); }
+body.touch #actions button { border-width: 2.5px !important; }
+
+/* toasts, zone title, prompt */
+#zonetoast { font-family: var(--chunk); font-weight: 400; font-size: 40px; letter-spacing: 3px; text-shadow: var(--outline), 0 0 26px currentColor; }
+#toast { font-family: var(--chunk); font-weight: 400; font-size: 30px; letter-spacing: 1px; text-shadow: var(--outline), 0 0 18px rgba(255,200,61,.6); }
+#prompt { font-family: var(--chunk); font-weight: 400; text-shadow: var(--outline-s); }
+#prompt kbd, #emotewheel kbd { color: var(--ink); background: linear-gradient(180deg, #c8ff8f, #7cff3d); border: 2px solid var(--ink); box-shadow: 0 2px 0 var(--ink); font-family: var(--chunk); font-weight: 400; }
+
+/* chat: same plate language, quieter */
+#chatlog { background: rgba(18,6,42,.7); border: 3px solid var(--ink); border-bottom: 0; }
+#chatin { border: 3px solid var(--ink); border-top: 2px solid rgba(255,255,255,.08); background: rgba(18,6,42,.9); }
+#chatin:focus { border-color: var(--lime); }
+
+/* ===================== Missions panel: quests-screen cards ===================== */
+.mq-card { background: radial-gradient(120% 80% at 50% 0%, #4a23a6 0%, #2a1063 55%, #1b0a42 100%); border: 4px solid var(--ink); border-radius: 20px; box-shadow: var(--plate-hi), 0 6px 0 var(--ink), 0 24px 60px rgba(0,0,0,.6); }
+.mq-card header { padding: 14px 18px 12px; }
+.mq-card header > b { font-family: var(--chunk); font-weight: 400; font-size: 34px; letter-spacing: 1px; color: #fff; text-shadow: var(--outline); transform: rotate(-2deg); }
+.mq-card header span { font-family: var(--chunk); font-weight: 400; font-size: 15px; color: var(--lime); text-shadow: var(--outline-s); opacity: 1; }
+.mq-x { width: 40px; height: 40px; border-radius: 12px; border: 3px solid var(--ink); background: linear-gradient(180deg, #ff6a6a, #d42b3a); box-shadow: var(--plate-hi), 0 3px 0 var(--ink); font-family: var(--chunk); font-size: 18px; text-shadow: var(--outline-s); }
+.mq-x:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+#mq-tabs { gap: 8px; padding: 0 18px 14px; }
+#mq-tabs button { font-family: var(--chunk); font-weight: 400; font-size: 16px; letter-spacing: .5px; padding: 7px 16px; border-radius: 12px; border: 3px solid var(--ink); background: var(--plate); box-shadow: var(--plate-hi), 0 3px 0 var(--ink); text-shadow: var(--outline-s); }
+#mq-tabs button.on { background: linear-gradient(180deg, #fff27a, #ffc83d); color: var(--ink); text-shadow: none; }
+#mq-tabs button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+#mq-body h4 { font-family: var(--chunk); font-weight: 400; font-size: 17px; letter-spacing: 1px; color: #fff; text-shadow: var(--outline-s); }
+.mq-hero { background: linear-gradient(180deg, rgba(124,255,61,.18), rgba(124,255,61,.06)); border: 3px solid var(--ink); box-shadow: inset 0 0 0 2px rgba(124,255,61,.45), 0 3px 0 var(--ink); }
+.mq-hero b { font-family: var(--chunk); font-weight: 400; font-size: 20px; text-shadow: var(--outline-s); }
+/* every mission row becomes a card */
+.mq-steps li, .mq-list li { margin-bottom: 10px; padding: 10px 12px; border-radius: 14px; border: 3px solid var(--ink); border-bottom-width: 3px;
+  background: linear-gradient(180deg, #3c7cf0 0%, #2a58c8 100%); box-shadow: var(--plate-hi), 0 4px 0 var(--ink); opacity: 1; }
+.mq-steps li { background: linear-gradient(180deg, #4a2c96 0%, #351c74 100%); }
+.mq-steps li.now { background: linear-gradient(180deg, #3c7cf0 0%, #2a58c8 100%); }
+.mq-steps li:not(.now):not(.done) { filter: saturate(.6) brightness(.85); }
+.mq-steps li.done, .mq-list li.done { background: linear-gradient(180deg, #46b51f 0%, #2f8a14 100%); }
+.mq-steps b, .mq-list b { font-family: var(--chunk); font-weight: 400; font-size: 18px; letter-spacing: .3px; text-shadow: var(--outline-s); }
+.mq-steps small, .mq-list small { font-weight: 600; opacity: .92; font-size: 13.5px; }
+.mq-steps .mq-n { width: 30px; height: 30px; border: 3px solid var(--ink) !important; background: #1b0a42; font-family: var(--chunk); font-weight: 400; font-size: 15px; box-shadow: 0 2px 0 var(--ink); color: #fff !important; }
+.mq-steps li.now .mq-n { background: linear-gradient(180deg, #fff27a, #ffc83d); color: var(--ink) !important; }
+.mq-steps li.done .mq-n { background: linear-gradient(180deg, #c8ff8f, #7cff3d); color: var(--ink) !important; }
+/* XP reward chip */
+.mq-steps em, .mq-list em { font-family: var(--chunk); font-weight: 400; font-size: 16px; color: var(--ink) !important; padding: 4px 10px; border-radius: 10px; border: 3px solid var(--ink);
+  background: linear-gradient(180deg, #fff27a, #ffc83d); box-shadow: 0 3px 0 var(--ink); transform: rotate(-3deg); }
+.mq-list li.done em { background: linear-gradient(180deg, #c8ff8f, #7cff3d); }
+.mq-steps li .mq-bar, .mq-list li .mq-bar { height: 14px; margin-top: 8px; border-radius: 8px; }
+.mq-re { border: 3px solid var(--ink); background: var(--plate); box-shadow: 0 3px 0 var(--ink); border-radius: 10px; }
+.mq-grid li, .mq-login li, .mq-tiers li { border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink); background: rgba(58,31,120,.8); }
+.mq-grid li b, .mq-tiers b, .mq-login > b { font-family: var(--chunk); font-weight: 400; letter-spacing: .5px; text-shadow: var(--outline-s); }
+.mq-go { font-family: var(--chunk); font-weight: 400; font-size: 18px; letter-spacing: 1px; color: var(--ink); background: linear-gradient(180deg, #fff27a, #ffc83d); border: 3px solid var(--ink); box-shadow: var(--plate-hi), 0 4px 0 var(--ink); border-radius: 14px; }
+.mq-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.mq-ghost { font-family: var(--chunk); font-weight: 400; border: 3px solid var(--ink); background: var(--plate); box-shadow: 0 4px 0 var(--ink); border-radius: 14px; text-shadow: var(--outline-s); }
+/* cards pop in */
+@keyframes mq-pop { from { transform: translateY(8px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+#missions:not([hidden]) .mq-card { animation: mq-pop .22s cubic-bezier(.2,1.4,.5,1) both; }
+#missions:not([hidden]) .mq-steps li, #missions:not([hidden]) .mq-list li { animation: mq-pop .25s ease both; }
+.mq-steps li:nth-child(2), .mq-list li:nth-child(2) { animation-delay: .03s !important; } .mq-steps li:nth-child(3), .mq-list li:nth-child(3) { animation-delay: .06s !important; }
+.mq-steps li:nth-child(4), .mq-list li:nth-child(4) { animation-delay: .09s !important; } .mq-steps li:nth-child(n+5), .mq-list li:nth-child(n+5) { animation-delay: .12s !important; }
+@media (prefers-reduced-motion: reduce) { #missions .mq-card, #missions .mq-steps li, #missions .mq-list li { animation: none !important; } }
